@@ -1,0 +1,202 @@
+/* --- ESTILO FINAL CON DASHBOARD COMPACTO Y RESPONSIVO --- */
+:root {
+    /* Colores del Modal y UI General */
+    --primary-blue: #3663e1;
+    --header-blue: #1d2b4f;
+    --background-color: #f7f8fa;
+    --card-background: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #718096;
+    --border-color: #e2e8f0;
+
+    /* Paleta de colores para Marcas y Estados */
+    --brand-cambridge-bg: #e3f2fd; --brand-cambridge-text: #1565c0;
+    --brand-blackwell-bg: #f1f1f1; --brand-blackwell-text: #424242;
+    --brand-madisonok-bg: #e0f2f1; --brand-madisonok-text: #00695c;
+    --status-proceso-bg: #e3f2fd; --status-proceso-text: #1565c0; /* Azul */
+    --status-terminado-bg: #e8f5e9; --status-terminado-text: #2e7d32; /* Verde */
+    --status-observaciones-bg: #ffebee; --status-observaciones-text: #c62828; /* Rojo */
+}
+
+body {
+    background-color: var(--background-color);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+}
+
+.container-fluid { max-width: 1800px; padding: 0 2rem; }
+
+.main-card {
+    background: var(--card-background);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+}
+
+.page-header {
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilo para la Sección de Reportes */
+.stat-card {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    height: 100%;
+}
+.stat-card-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+.stat-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+hr.section-divider {
+    margin: 2.5rem 0;
+    border-color: var(--border-color);
+}
+
+.chart-container {
+    position: relative;
+    height: 150px;
+}
+ @media (min-width: 992px) {
+    .chart-container { height: 160px; }
+}
+
+/* Estilo de Tabla Profesional */
+table.dataTable { border-collapse: separate !important; border-spacing: 0 !important; }
+.table thead th {
+    background-color: transparent; color: var(--text-secondary);
+    font-weight: 600; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border: none; border-bottom: 2px solid var(--border-color);
+    padding: 1rem 0.75rem;
+}
+.table tbody tr { transition: background-color 0.15s ease-out; }
+.table tbody tr:nth-of-type(even) { background-color: #f8fafc; }
+table.dataTable tbody tr:hover {
+    background-color: #eff6ff !important;
+}
+.table tbody td {
+    vertical-align: middle; padding: 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem; color: #4a5568;
+}
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody td:first-child, .table tbody td:nth-child(3) {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.table .badge { font-weight: 600; padding: 0.4em 0.8em; border-radius: 20px; font-size: 0.8rem; }
+.bg-cambridge, .bg-blackwell, .bg-madisonok, .bg-status-proceso, .bg-status-terminado, .bg-status-observaciones {
+    background-color: var(--bg-color, #f5f5f5) !important;
+    color: var(--text-color, #616161) !important;
+}
+.bg-cambridge { --bg-color: var(--brand-cambridge-bg); --text-color: var(--brand-cambridge-text); }
+.bg-blackwell { --bg-color: var(--brand-blackwell-bg); --text-color: var(--brand-blackwell-text); }
+.bg-madisonok { --bg-color: var(--brand-madisonok-bg); --text-color: var(--brand-madisonok-text); }
+.bg-status-proceso { --bg-color: var(--status-proceso-bg); --text-color: var(--status-proceso-text); }
+.bg-status-terminado { --bg-color: var(--status-terminado-bg); --text-color: var(--status-terminado-text); }
+.bg-status-observaciones { --bg-color: var(--status-observaciones-bg); --text-color: var(--status-observaciones-text); }
+
+/* Estilo del Modal */
+.modal-content {
+    border-radius: 8px; border: none;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    background-color: var(--background-color);
+}
+.modal-header {
+    background-color: var(--header-blue); color: white;
+    padding: 1rem 1.5rem;
+    border-top-left-radius: 8px; border-top-right-radius: 8px;
+}
+.modal-title { font-size: 1.1rem; font-weight: 600; }
+.btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+.modal-body { padding: 2rem; }
+.modal-footer {
+    background-color: var(--card-background); border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;
+}
+.modal-section {
+    background-color: var(--card-background); padding: 1.5rem;
+    border-radius: 8px; border: 1px solid var(--border-color);
+}
+.nav-tabs { border-bottom: 1px solid var(--border-color); }
+.nav-tabs .nav-link {
+    color: var(--text-secondary); font-weight: 600;
+    padding: 0.75rem 0; margin-right: 1.5rem;
+    border: none; border-bottom: 2px solid transparent;
+}
+.nav-tabs .nav-link.active {
+    color: var(--primary-blue); background: none;
+    border-bottom: 2px solid var(--primary-blue);
+}
+.form-label {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--text-secondary); margin-bottom: 0.25rem;
+}
+.form-control, .form-select {
+    font-size: 0.9rem; border-radius: 6px;
+    background-color: var(--card-background); border: 1px solid #cbd5e1;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 1px var(--primary-blue);
+}
+.form-control[readonly] { background-color: #f8fafc; color: var(--text-secondary); }
+.modal-footer .btn { font-weight: 600; padding: 0.5rem 1rem; border-radius: 6px; }
+.modal-footer .btn-primary { background-color: var(--primary-blue); border-color: var(--primary-blue); }
+.modal-footer .btn-secondary { background: none; border: none; color: var(--text-secondary); }
+.btn-view {
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.btn-view-current {
+    background-color: var(--status-contactado-bg);
+    color: var(--status-contactado-text);
+    border: 1px solid #f9e2af;
+}
+.btn-view-current:hover {
+    background-color: #f9e2af;
+    border-color: #f5d48c;
+    color: var(--status-contactado-text);
+}
+.btn-view-original {
+    background-color: var(--status-seguimiento-bg);
+    color: var(--status-seguimiento-text);
+    border: 1px solid #b3e5fc;
+}
+.btn-view-original:hover {
+    background-color: #b3e5fc;
+    border-color: #81d4fa;
+    color: var(--status-seguimiento-text);
+}
+.loading-overlay {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.8);
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.spinner-border {
+    --bs-spinner-width: 3rem;
+    --bs-spinner-height: 3rem;
+    color: var(--primary-blue) !important;
+}

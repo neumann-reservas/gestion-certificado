@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gestión de Certificaciones</title>
+    
+    <!-- Dependencias de Estilos Externos -->
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.css" rel="stylesheet">
+    
+    <!-- Fuente para el diseño -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Enlace a tu archivo CSS local -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading-overlay d-none" id="loadingOverlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+    </div>
+    
+    <main class="container-fluid">
+        <div class="main-card">
+            <h1 class="page-header">Dashboard de Certificaciones</h1>
+
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-card-title">Total Registros</div>
+                        <div class="stat-card-value" id="reporteTotal">-</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-card-title">En Proceso</div>
+                        <div class="stat-card-value" id="reporteEnProceso">-</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-card-title">Terminados</div>
+                        <div class="stat-card-value" id="reporteTerminado">-</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-card-title">Observaciones</div>
+                        <div class="stat-card-value" id="reporteObservaciones">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="stat-card h-100">
+                        <h6 class="stat-card-title mb-3">Registros por Marca</h6>
+                        <div class="chart-container">
+                            <canvas id="chartPorMarca"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                     <div class="stat-card h-100">
+                        <h6 class="stat-card-title mb-3">Distribución de Estados</h6>
+                        <div class="chart-container">
+                            <canvas id="chartPorEstado"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <h1 class="page-header">Detalle de Registros</h1>
+            <table id="registrosTable" class="table" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Marca</th><th>Nombres</th><th>Apellidos</th><th>Estado</th>
+                        <th>Fecha de Pago</th><th>Monto</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+    
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Gestionar Registro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
+                        
+                        <ul class="nav nav-tabs mb-4" id="editTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="student-tab" data-bs-toggle="tab" data-bs-target="#student-pane" type="button" role="tab">Datos del Estudiante</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="payment-tab" data-bs-toggle="tab" data-bs-target="#payment-pane" type="button" role="tab">Registro de Pago</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="editTabContent">
+                            <div class="tab-pane fade show active" id="student-pane" role="tabpanel">
+                                <div class="modal-section">
+                                    <div class="row g-4">
+                                        <div class="col-md-3"><label class="form-label">ID</label><input type="text" class="form-control" id="modalId" readonly></div>
+                                        <div class="col-md-3"><label class="form-label">Fecha Registro</label><input type="text" class="form-control" id="modalTimestamp" readonly></div>
+                                        <div class="col-md-3"><label class="form-label">Marca</label><input type="text" class="form-control" id="modalMarca" readonly></div>
+                                        <div class="col-md-3"><label class="form-label">País</label><input type="text" class="form-control" id="modalPais" readonly></div>
+                                        <div class="col-md-6"><label class="form-label">Nombres</label><input type="text" class="form-control" id="modalNombres" readonly></div>
+                                        <div class="col-md-6"><label class="form-label">Apellidos</label><input type="text" class="form-control" id="modalApellidos" readonly></div>
+                                        <div class="col-md-6"><label class="form-label">Correo</label><input type="email" class="form-control" id="modalCorreo" readonly></div>
+                                        <div class="col-md-6"><label class="form-label">Teléfono</label><input type="tel" class="form-control" id="modalTelefono" readonly></div>
+                                        <div class="col-md-12"><label class="form-label">Código Matrícula</label><input type="text" class="form-control" id="modalCodigoMatricula" readonly></div>
+                                        <div class="col-12"><label class="form-label">Comentarios del Usuario</label><textarea class="form-control" id="modalComentarios" rows="2" readonly></textarea></div>
+                                        <div class="col-12">
+                                            <label class="form-label">Archivo Original Adjuntado</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" id="modalUrlArchivo" readonly placeholder="No se adjuntó archivo original">
+                                                <a href="#" id="modalUrlArchivoLink" target="_blank" class="btn btn-view btn-view-original d-none"><i class="bi bi-paperclip me-2"></i>Ver Archivo Original</a>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="modalEstado" class="form-label">Estado del Proceso</label>
+                                            <select id="modalEstado" class="form-select">
+                                                <option value="En Proceso">En Proceso</option>
+                                                <option value="Terminado">Terminado</option>
+                                                <option value="Observaciones">Con Observaciones</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="payment-pane" role="tabpanel">
+                                 <div class="modal-section">
+                                     <div class="row g-4">
+                                        <div class="col-md-4"><label for="modalFechaVerificacion" class="form-label">Fecha Verificación</label><input type="date" class="form-control" id="modalFechaVerificacion"></div>
+                                        <div class="col-md-4"><label for="modalMonto" class="form-label">Monto Pagado</label><input type="number" class="form-control" id="modalMonto" step="0.01" placeholder="Ej: 150.00"></div>
+                                        <div class="col-md-4"><label for="modalMoneda" class="form-label">Moneda</label><select id="modalMoneda" class="form-select"><option value="USD">USD</option><option value="PEN">PEN</option><option value="EUR">EUR</option></select></div>
+                                        <div class="col-md-4"><label for="modalFechaPago" class="form-label">Fecha de Pago</label><input type="date" class="form-control" id="modalFechaPago"></div>
+                                        <div class="col-md-8"><label for="modalCodigoPago" class="form-label">Código de Operación</label><input type="text" class="form-control" id="modalCodigoPago"></div>
+                                        <div class="col-12">
+                                            <label for="modalAdjuntoPagoFile" class="form-label">Comprobante de Pago</label>
+                                            <div class="input-group">
+                                                <input type="file" class="form-control" id="modalAdjuntoPagoFile" accept=".pdf,.png,.jpg,.jpeg">
+                                                <a href="#" id="modalUrlAdjuntoPagoLink" target="_blank" class="btn btn-view btn-view-current d-none"><i class="bi bi-paperclip me-2"></i>Ver Archivo Actual</a>
+                                            </div>
+                                            <input type="hidden" id="modalUrlAdjuntoPago">
+                                        </div>
+                                     </div>
+                                 </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarEdicion()">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Externos -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Enlace a tu archivo JavaScript local -->
+    <script src="main.js"></script>
+</body>
+</html>
